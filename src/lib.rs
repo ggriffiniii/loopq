@@ -51,6 +51,9 @@ mod sync {
     pub use std::cell::UnsafeCell;
 }
 
+#[cfg(feature = "embassy")]
+pub mod embassy;
+
 use core::ops::{Deref, DerefMut};
 use sync::{AtomicBool, AtomicUsize, Ordering, UnsafeCell};
 
