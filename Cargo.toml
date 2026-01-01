@@ -1,0 +1,16 @@
+[package]
+name = "loopq"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+portable-atomic = "1.6"
+
+[dev-dependencies]
+proptest = "1.0"
+
+[target.'cfg(loom)'.dependencies]
+loom = "0.7"
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(loom)'] }
