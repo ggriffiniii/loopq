@@ -17,14 +17,24 @@ portable-atomic = "1.6"
 embassy-sync = { version = "0.6", optional = true }
 tokio = { version = "1", features = ["sync"], optional = true }
 
-[dev-dependencies]
-proptest = "1.0"
-futures = "0.3"
-critical-section = { version = "1.1", features = ["std"] }
-tokio = { version = "1", features = ["macros", "rt", "time"] }
 
 [target.'cfg(loom)'.dependencies]
 loom = "0.7"
 
 [lints.rust]
 unexpected_cfgs = { level = "warn", check-cfg = ['cfg(loom)'] }
+
+[[bench]]
+name = "comparison"
+harness = false
+
+[dev-dependencies]
+proptest = "1.0"
+futures = "0.3"
+critical-section = { version = "1.1", features = ["std"] }
+tokio = { version = "1", features = ["macros", "rt", "time"] }
+criterion = "0.5"
+ringbuf = "0.3"
+rtrb = "0.2"
+crossbeam-queue = "0.3"
+bbqueue = "0.5"
