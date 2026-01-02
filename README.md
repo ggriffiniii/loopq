@@ -1,6 +1,6 @@
 # loopq
 
-A efficient, single-producer single-consumer (SPSC) lock-free ring buffer for Rust.
+An efficient, single-producer single-consumer (SPSC) lock-free ring buffer for Rust.
 
 [![Crates.io](https://img.shields.io/crates/v/loopq.svg)](https://crates.io/crates/loopq)
 [![Docs.rs](https://docs.rs/loopq/badge.svg)](https://docs.rs/loopq)
@@ -61,6 +61,28 @@ async fn main() {
     let r = consumer.readable_bytes().await; // Blocks if empty
     assert_eq!(r[0], 42);
     r.consume(1);
+    r.consume(1);
+}
+```
+
+## Static Initialization
+
+`loopq` is designed for `no_std` environments and can be statically initialized.
+
+```rust
+use loopq::Buffer;
+
+static BUFFER: Buffer<1024> = Buffer::new();
+
+fn main() {
+    // Access the static buffer directly
+    let mut producer = BUFFER.producer();
+    let mut consumer = BUFFER.consumer();
+
+    // Use producer and consumer as normal
+    let mut w = producer.writable_bytes();
+    w[0] = 1;
+    w.commit(1);
 }
 ```
 

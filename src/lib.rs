@@ -2,7 +2,7 @@
 
 //! A single-producer single-consumer (SPSC) lock-free ring buffer.
 //!
-//! This crate provides a efficient, lock-free ring buffer for communicating between
+//! This crate provides an efficient, lock-free ring buffer for communicating between
 //! a single producer thread and a single consumer thread. It uses atomic operations to
 //! ensure memory safety without heavy locks.
 //!
@@ -17,6 +17,19 @@
 //! use loopq::Buffer;
 //!
 //! static BUFFER: Buffer<1024> = Buffer::new();
+//!
+//! fn main() {
+//!     let mut producer = BUFFER.producer();
+//!     let mut consumer = BUFFER.consumer();
+//!     
+//!     let mut w = producer.writable_bytes();
+//!     w[0] = 123;
+//!     w.commit(1);
+//!
+//!     let r = consumer.readable_bytes();
+//!     assert_eq!(r[0], 123);
+//!     r.consume(1);
+//! }
 //! ```
 //!
 //! # Examples
