@@ -6,15 +6,18 @@ license = "MIT OR Apache-2.0"
 
 [features]
 embassy = ["dep:embassy-sync"]
+tokio = ["dep:tokio"]
 
 [dependencies]
 portable-atomic = "1.6"
 embassy-sync = { version = "0.6", optional = true }
+tokio = { version = "1", features = ["sync"], optional = true }
 
 [dev-dependencies]
 proptest = "1.0"
 futures = "0.3"
 critical-section = { version = "1.1", features = ["std"] }
+tokio = { version = "1", features = ["macros", "rt", "time"] }
 
 [target.'cfg(loom)'.dependencies]
 loom = "0.7"

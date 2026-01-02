@@ -54,6 +54,9 @@ mod sync {
 #[cfg(feature = "embassy")]
 pub mod embassy;
 
+#[cfg(feature = "tokio")]
+pub mod tokio;
+
 use core::ops::{Deref, DerefMut};
 use sync::{AtomicBool, AtomicUsize, Ordering, UnsafeCell};
 
