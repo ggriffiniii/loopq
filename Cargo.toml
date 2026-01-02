@@ -3,6 +3,10 @@ name = "loopq"
 version = "0.1.0"
 edition = "2024"
 license = "MIT OR Apache-2.0"
+description = "A efficient SPSC lock-free ring buffer with support for no_std, Embassy, and Tokio."
+repository = "https://github.com/ggriffiniii/loopq"
+keywords = ["ring-buffer", "lock-free", "spsc", "async", "no_std"]
+categories = ["data-structures", "concurrency", "embedded", "asynchronous"]
 
 [features]
 embassy = ["dep:embassy-sync"]
