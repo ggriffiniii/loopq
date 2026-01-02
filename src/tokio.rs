@@ -59,6 +59,12 @@ impl<const N: usize> AsyncBuffer<N> {
     }
 }
 
+impl<const N: usize> Default for AsyncBuffer<N> {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
 /// An async handle for writing to the buffer.
 ///
 /// Only one producer can exist at a time.

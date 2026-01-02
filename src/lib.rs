@@ -159,6 +159,12 @@ impl<const N: usize> Buffer<N> {
     }
 }
 
+impl<const N: usize> Default for Buffer<N> {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
 /// A handle for reading from the buffer.
 pub struct Consumer<'a, const N: usize> {
     buffer: &'a Buffer<N>,
