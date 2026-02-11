@@ -12,6 +12,9 @@ categories = ["data-structures", "concurrency", "embedded", "asynchronous"]
 embassy = ["dep:embassy-sync"]
 tokio = ["dep:tokio"]
 
+[package.metadata.docs.rs]
+all-features = true
+
 [dependencies]
 portable-atomic = "1.6"
 embassy-sync = { version = "0.6", optional = true }
